@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04070c" />
+    <title>AI-DLC Atlas</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="A flight across a luminous landscape that maps the AI-Driven Development Lifecycle"></canvas>
+
+    <div id="hud">
+      <div class="scrim top"></div>
+      <div class="scrim bottom"></div>
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+
+      <header class="mast">
+        <div class="brand">
+          <span class="brand-mark">AI‑DLC</span>
+          <span class="brand-sub">An atlas of the AI‑Driven<br />Development Lifecycle</span>
+        </div>
+        <dl class="readout">
+          <div><dt>Phase</dt><dd id="r-phase">01 Inception</dd></div>
+          <div><dt>Station</dt><dd id="r-station">0000</dd></div>
+          <div><dt>Altitude</dt><dd id="r-alt">000</dd></div>
+          <div><dt>Velocity</dt><dd id="r-vel">00</dd></div>
+        </dl>
+      </header>
+
+      <section id="title-card" aria-hidden="true">
+        <p class="title-kicker">Survey No. 1 · Intent to Operations</p>
+        <h1>The landscape<br />of <em>AI‑DLC</em></h1>
+        <p class="title-phases"><span>Inception</span><i></i><span>Construction</span><i></i><span>Operations</span></p>
+      </section>
+
+      <section id="caption" aria-live="polite">
+        <p class="kicker"></p>
+        <h2></h2>
+        <p class="body"></p>
+      </section>
+
+      <div id="labels"></div>
+
+      <footer class="deck">
+        <button id="play" type="button" aria-label="Pause">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path class="ico-pause" d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z" />
+            <path class="ico-play" d="M3.5 1.8 13.5 8l-10 6.2z" />
+          </svg>
+        </button>
+        <button id="sound" type="button" aria-pressed="false" aria-label="Toggle soundtrack">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Sound off</span>
+        </button>
+        <div id="timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="106" aria-valuenow="0">
+          <div class="tl-phases"></div>
+          <div class="tl-track"><div class="tl-fill"></div><div class="tl-ticks"></div><div class="tl-head"></div></div>
+        </div>
+        <div id="clock">0:00 <span>/ 1:46</span></div>
+      </footer>
+
+      <p class="hint"><kbd>Space</kbd> play <kbd>←</kbd><kbd>→</kbd> seek <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> phase <kbd>M</kbd> sound <kbd>H</kbd> hide <kbd>F</kbd> fullscreen</p>
+    </div>
+
+    <div id="loader"><span>Surveying terrain</span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
