@@ -130,11 +130,19 @@ export function createHud({ duration, anchors, onSeek, onToggle }) {
 
     const w = innerWidth;
     const h = innerHeight;
+    // Pinned labels give way to the caption rather than sitting on top of it.
+    const box = cap ? caption.getBoundingClientRect() : null;
     for (const p of pins) {
       let want = t >= p.from && t < p.to ? 1 : 0;
       v.copy(p.point).project(camera);
       const onScreen = v.z < 1 && Math.abs(v.x) < 0.96 && v.y > -0.72 && v.y < 0.72;
       if (!onScreen) want = 0;
+      if (box && want) {
+        const px = (v.x * 0.5 + 0.5) * w;
+        const py = (-v.y * 0.5 + 0.5) * h;
+        // The label sits up and to the right of its pin.
+        if (px + 220 > box.left && px < box.right + 12 && py > box.top - 14 && py - 60 < box.bottom) want = 0;
+      }
       p.shown += (want - p.shown) * 0.09;
       if (p.shown < 0.01) {
         if (p.el.style.opacity !== '0') p.el.style.opacity = '0';
