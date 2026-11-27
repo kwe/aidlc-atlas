@@ -101,7 +101,3 @@ export const LABELS = [
   { anchor: 'feedback', text: 'Feedback', sub: 'to the next Intent', from: 93.5, to: 103 },
 ];
 
-export function phaseAt(t) {
-  for (const p of PHASES) if (t < p.end) return p;
-  return PHASES[PHASES.length - 1];
-}

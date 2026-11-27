@@ -21,7 +21,7 @@ import { createMotes, createSparks } from './world/particles.js';
 import { createFlight } from './flight.js';
 import { createHud } from './hud.js';
 import { createSoundtrack } from './audio.js';
-import { PHASES } from './story.js';
+import { PHASES, CAPTIONS, LABELS } from './story.js';
 
 const params = new URLSearchParams(location.search);
 const loader = document.getElementById('loader');
@@ -112,7 +112,25 @@ function boot() {
     playing = !playing;
   };
 
-  const hud = createHud({ duration: DURATION, anchors: landmarks.anchors, onSeek: seek, onToggle: toggle });
+  const pv = new THREE.Vector3();
+  const project = (point) => {
+    pv.copy(point).project(camera);
+    return {
+      x: (pv.x * 0.5 + 0.5) * innerWidth,
+      y: (-pv.y * 0.5 + 0.5) * innerHeight,
+      visible: pv.z < 1 && Math.abs(pv.x) < 0.96 && pv.y > -0.72 && pv.y < 0.72,
+    };
+  };
+  const hud = createHud({
+    duration: DURATION,
+    phases: PHASES,
+    captions: CAPTIONS,
+    labels: LABELS,
+    anchors: landmarks.anchors,
+    project,
+    onSeek: seek,
+    onToggle: toggle,
+  });
   if (params.has('clean')) document.body.classList.add('clean');
 
   // --- Sound ---------------------------------------------------------------
@@ -263,7 +281,11 @@ function boot() {
     grade.uniforms.uTime.value = wall;
     grade.uniforms.uFade.value = sstep(0, 1.6, t) * (1 - sstep(DURATION - 2.2, DURATION - 0.2, t));
 
-    hud.update(t, camera, info, playing);
+    hud.update(t, playing, [
+      String(Math.round(info.head + 1500)).padStart(4, '0'),
+      `${String(Math.round(info.altitude)).padStart(3, '0')} m`,
+      `${String(Math.round(info.speed)).padStart(2, '0')} m/s`,
+    ]);
     sound.update(t, playing, info);
     composer.render(dt);
     if (playing) adapt(dt);

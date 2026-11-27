@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8fd3ee" />
+    <title>AI-DLC Workshop</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="A cartoon cutaway of a custom car workshop that builds a car the AI-DLC way, from a napkin sketch to the open road"></canvas>
+
+    <div id="hud">
+      <header class="mast">
+        <div class="brand">
+          <span class="brand-mark">AI‑DLC</span>
+          <span class="brand-sub">The workshop edition</span>
+          <a class="brand-link" href="../">See the landscape edition</a>
+        </div>
+        <dl class="readout">
+          <div><dt>Phase</dt><dd id="r-phase">01 Inception</dd></div>
+          <div><dt>On the line</dt><dd data-readout>No. 07</dd></div>
+          <div><dt>Shop clock</dt><dd data-readout>Day 1 · 07:30</dd></div>
+          <div><dt>Bolts</dt><dd data-readout>00 / 20</dd></div>
+        </dl>
+      </header>
+
+      <section id="title-card" aria-hidden="true">
+        <p class="title-kicker">AI‑DLC · The workshop edition</p>
+        <h1>From napkin<br />to <em>road</em></h1>
+        <p class="title-phases"><span>Inception</span><i></i><span>Construction</span><i></i><span>Operations</span></p>
+      </section>
+
+      <section id="caption" aria-live="polite">
+        <p class="kicker"></p>
+        <h2></h2>
+        <p class="body"></p>
+      </section>
+
+      <div id="labels"></div>
+
+      <footer class="deck">
+        <button id="play" type="button" aria-label="Pause">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path class="ico-pause" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z" />
+            <path class="ico-play" d="M3.5 1.8 13.5 8l-10 6.2z" />
+          </svg>
+        </button>
+        <button id="sound" type="button" aria-pressed="false" aria-label="Toggle soundtrack">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Sound off</span>
+        </button>
+        <div id="timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="96" aria-valuenow="0">
+          <div class="tl-phases"></div>
+          <div class="tl-track"><div class="tl-fill"></div><div class="tl-ticks"></div><div class="tl-head"></div></div>
+        </div>
+        <div id="clock">0:00 <span>/ 1:36</span></div>
+      </footer>
+
+      <p class="hint"><kbd>Space</kbd> play <kbd>←</kbd><kbd>→</kbd> seek <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> phase <kbd>M</kbd> sound <kbd>H</kbd> hide <kbd>F</kbd> fullscreen</p>
+    </div>
+
+    <div id="loader"><span>Opening the workshop</span></div>
+    <script type="module" src="/src/workshop/main.js"></script>
+  </body>
+</html>
