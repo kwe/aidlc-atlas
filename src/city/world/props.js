@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { U, SHARED } from './shared.js';
 import { coneGeometry, coneMaterial } from './fx.js';
-import { ST, LANE, TOLL, RING_R, RING_H, LAMP_Z0, LAMP_Z1, lampPosts, lerp } from '../layout.js';
+import { ST, LANE, TOLL, RING_R, RING_H, lampPosts, lerp } from '../layout.js';
 import { ORBITAL } from '../choreo.js';
 
 const LAMP_TINT = [
@@ -18,7 +18,7 @@ const STEEL = [0.1, 0.105, 0.12];
 const DARK = [0.03, 0.032, 0.04];
 
 /** Where the gate arms pivot: [gate index, lane, pivot x, z, arm length]. */
-export const ARMS = [];
+const ARMS = [];
 for (let i = 0; i < 5; i++) ARMS.push([0, i, (i - 2) * TOLL - 3.1, ST.gate1, 6.0]);
 for (let i = 0; i < 5; i++) ARMS.push([1, i, (i - 2) * LANE - 1.7, ST.gate2, 3.4]);
 

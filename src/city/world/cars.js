@@ -8,7 +8,7 @@ import { U, MAX_CARS } from './shared.js';
 import { coneGeometry, coneMaterial } from './fx.js';
 import { sstep, lerp, clamp } from '../layout.js';
 
-export const CAR = { L: 4.55, W: 1.92, wheelR: 0.335, axle: 1.36, track: 0.79, arch: 0.425 };
+const CAR = { L: 4.55, W: 1.92, wheelR: 0.335, axle: 1.36, track: 0.79, arch: 0.425 };
 
 // ---- The body ---------------------------------------------------------------
 const keys = (pts) => (s) => {
@@ -275,8 +275,8 @@ export function createCars(envMap) {
       const on = s.lights;
       const lamp = s.lamp || 0xfff1dc;
       head.setColorAt(i, col.set(lamp).multiplyScalar(4.5 * on));
-      const brake = 1 + 2.2 * (s.brake || 0);
-      tail.setColorAt(i, col.setRGB(2.6 * on * brake, 0.05 * on * brake, 0.03 * on * brake));
+      const brake = 1 + 1.1 * (s.brake || 0);
+      tail.setColorAt(i, col.setRGB(1.7 * on * brake, 0.03 * on * brake, 0.02 * on * brake));
 
       cp.set(s.x, s.z, fx, fz);
       col.set(s.glow || 0x000000).multiplyScalar(s.glowAmount ?? 1);
@@ -293,7 +293,7 @@ export function createCars(envMap) {
         lp.set(sx, 0.62, 2.13).applyMatrix4(m);
         glows.add(lp.x, lp.y, lp.z, lampC.r * on, lampC.g * on, lampC.b * on, 1.15, 0.42, 0.7);
         lp.set(sx * 0.97, 0.84, -2.2).applyMatrix4(m);
-        glows.add(lp.x, lp.y, lp.z, 1.3 * brake * on, 0.03 * on, 0.02 * on, 1.0, 0.36, 0.4);
+        glows.add(lp.x, lp.y, lp.z, 0.9 * brake * on, 0.02 * on, 0.014 * on, 0.9, 0.32, 0.4);
       }
 
       // Trails

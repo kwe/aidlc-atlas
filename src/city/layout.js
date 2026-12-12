@@ -23,7 +23,6 @@ export const COLORS = {
 
 /** One colour per Unit: its car's underglow, its route line, its street, its tower. */
 export const UNIT_COLORS = ['#ff4a78', '#ffab2e', '#e8ff3a', '#3d8bff', '#b56bff'];
-export const UNIT_NAMES = ['Unit 01', 'Unit 02', 'Unit 03', 'Unit 04', 'Unit 05'];
 
 export const ST = {
   lot: -1000, // the Intent

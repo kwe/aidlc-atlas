@@ -14,11 +14,9 @@ const LAYERS = ['DOMAIN DESIGN', 'LOGICAL DESIGN', 'CODE', 'TESTS'];
 const STREET_WORDS = ['INTENT', 'UNITS', 'STORIES', 'BOLT', 'OPEN 24H', 'NOODLES', 'GARAGE', 'HOTEL', 'DOMAIN', 'LOGIC', 'TESTS', 'MOB', 'RISKS', 'BAR', 'PARTS', 'ARCADE'];
 
 export async function createSigns() {
-  try {
-    await Promise.all([document.fonts.load(`700 96px ${FONT}`), document.fonts.load(`italic 700 96px ${FONT}`)]);
-  } catch {
-    // The fallback faces are fine
-  }
+  // The signs want the display face, but the city does not wait long for it
+  const faces = Promise.all([document.fonts.load(`700 96px ${FONT}`), document.fonts.load(`italic 700 96px ${FONT}`)]);
+  await Promise.race([faces.catch(() => {}), new Promise((done) => setTimeout(done, 2500))]);
   const SIZE = 2048;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = SIZE;

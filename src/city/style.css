@@ -790,6 +790,12 @@ body.idle .hint {
   }
 }
 
+@media (max-width: 460px) {
+  .readout div:nth-child(n + 2) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #sound .bars i,
   #sound.invite {

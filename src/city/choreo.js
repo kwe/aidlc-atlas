@@ -73,7 +73,7 @@ const ARRIVE_ORDER = [2, 6, 0, 7, 3, 1, 5, 8, 4];
 const ARRIVE_TIME = 4.6;
 const ARRIVE_FROM = 78;
 
-export function slot(j) {
+function slot(j) {
   const a = SLOT_ANGLE[j];
   return { x: LOT_R * Math.sin(a), z: ST.lot - LOT_R * Math.cos(a), heading: -a };
 }
@@ -298,7 +298,7 @@ export function heliPose(k, t) {
   const sweep = a * 1.7 + k;
   return {
     x,
-    y: 215 + k * 40 + Math.sin(t * 0.3 + k) * 8,
+    y: 172 + k * 30 + Math.sin(t * 0.3 + k) * 8,
     z,
     heading: a + (dir * Math.PI) / 2,
     aim: [Math.sin(sweep) * 70, 60 + 40 * Math.sin(sweep * 0.7), ST.towers + Math.cos(sweep * 1.3) * 50],

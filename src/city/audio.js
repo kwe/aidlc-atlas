@@ -7,6 +7,9 @@
 //   Operations   - brighter, wider chords, a half-time pulse and shimmer
 // Sound effects are cued from the timeline: cars, proposals, gantries, towers.
 
+import { T, DURATION } from './choreo.js';
+import { PHASES } from './story.js';
+
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const sstep = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -540,19 +543,19 @@ export function createSoundtrack() {
 
   // [timeline second, effect]
   const CUES = [];
-  for (let i = 0; i <= 8; i++) CUES.push([12 + i * 0.75, (a) => fx.carPass(a, i)]);
-  for (let i = 0; i < 12; i++) CUES.push([21.5 + (i * 3.5) / 11, (a) => fx.blip(a, i)]);
-  for (let i = 0; i < 8; i++) CUES.push([24.5 + (i * 3.5) / 7, (a) => fx.cut(a, i)]);
-  CUES.push([28.6, (a) => fx.chime(a)]);
-  CUES.push([47.6, (a) => fx.confirm(a, 0)]);
-  CUES.push([48.5, (a) => fx.launch(a, 1)]);
-  [58.6, 60.3, 61.9, 63.6].forEach((at, k) => CUES.push([at, (a) => fx.gantry(a, k)]));
+  for (let i = 0; i <= 8; i++) CUES.push([T.arrive + i * 0.75, (a) => fx.carPass(a, i)]);
+  for (let i = 0; i < 12; i++) CUES.push([T.proposals[0] + (i * 3.5) / 11, (a) => fx.blip(a, i)]);
+  for (let i = 0; i < 8; i++) CUES.push([T.prune[0] + 0.3 + (i * 3.5) / 7, (a) => fx.cut(a, i)]);
+  CUES.push([T.depart - 0.2, (a) => fx.chime(a)]);
+  CUES.push([T.gate1, (a) => fx.confirm(a, 0)]);
+  CUES.push([T.launch1, (a) => fx.launch(a, 1)]);
+  T.gantry.forEach((at, k) => CUES.push([at, (a) => fx.gantry(a, k)]));
   CUES.push([67.5, (a) => fx.swell(a)]);
-  CUES.push([76.6, (a) => fx.confirm(a, 2)]);
-  CUES.push([77.4, (a) => fx.launch(a, 0.6)]);
-  for (let i = 0; i < 5; i++) CUES.push([88 + i * 0.5, (a) => fx.tower(a, i)]);
-  CUES.push([97.5, (a) => fx.signalHome(a)]);
-  CUES.push([104.2, (a) => fx.nextJob(a)]);
+  CUES.push([T.gate2, (a) => fx.confirm(a, 2)]);
+  CUES.push([T.launch2, (a) => fx.launch(a, 0.6)]);
+  for (let i = 0; i < 5; i++) CUES.push([T.deploy + i * 0.5, (a) => fx.tower(a, i)]);
+  CUES.push([T.pulse[0], (a) => fx.signalHome(a)]);
+  CUES.push([T.relight, (a) => fx.nextJob(a)]);
 
   // --- Sequencer ------------------------------------------------------------
 
@@ -669,17 +672,17 @@ export function createSoundtrack() {
 
   /** Call every frame with the timeline time, play state and { speed }. */
   function update(t, playing, info) {
-    // Two-second crossfades centred on 48.5 and 78, driven by t so scrubbing lands in the mix
-    const intoCon = sstep(47.5, 49.5, t);
-    const intoOps = sstep(77, 79, t);
-    const back = sstep(106, 108, t); // the loop closes: return to the opening harmony
+    // Two-second crossfades centred on the phase boundaries, driven by t so scrubbing lands in the mix
+    const intoCon = sstep(PHASES[1].start - 1, PHASES[1].start + 1, t);
+    const intoOps = sstep(PHASES[2].start - 1, PHASES[2].start + 1, t);
+    const back = sstep(DURATION - 2, DURATION, t); // the loop closes: return to the opening harmony
     mix.con = intoCon * (1 - intoOps);
     mix.ops = intoOps * (1 - back);
     mix.inc = Math.max(1 - intoCon, back);
     mix.play = playing ? 1 : 0;
 
     const dt = t - prevT;
-    const wrapped = prevT - t > 100; // the timeline looped, not a seek
+    const wrapped = prevT - t > DURATION - 8; // the timeline looped, not a seek
     const seeked = !wrapped && Math.abs(dt) > SEEK;
     prevT = t;
     if (!enabled || !ctx) return;
