@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         workshop: resolve(import.meta.dirname, 'workshop/index.html'),
+        city: resolve(import.meta.dirname, 'city/index.html'),
       },
     },
   },
