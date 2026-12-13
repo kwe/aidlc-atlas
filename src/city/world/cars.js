@@ -1,4 +1,4 @@
-// The cast. One coupe, lofted from a handful of curves, drawn fourteen times
+// The cast. One coupe, lofted from a handful of curves, drawn once per car
 // with different paint. Lamps, glows, light cones and tail-light trails ride
 // along with each car; where a car is at any moment is decided in choreo.js.
 
@@ -8,6 +8,7 @@ import { U, MAX_CARS } from './shared.js';
 import { coneGeometry, coneMaterial } from './fx.js';
 import { sstep, lerp, clamp } from '../layout.js';
 
+// metres; axle and track are measured from the centre
 const CAR = { L: 4.55, W: 1.92, wheelR: 0.335, axle: 1.36, track: 0.79, arch: 0.425 };
 
 // ---- The body ---------------------------------------------------------------
@@ -27,7 +28,7 @@ const belt = keys([
   [1, 0.57],
 ]);
 const cabin = (s) => 0.43 * sstep(0.13, 0.4, s) * (1 - sstep(0.46, 0.675, s));
-const SUPER = 3.4;
+const SUPER = 3.4; // superellipse exponent of the cross-section: 2 is an ellipse, higher is boxier
 
 /** A point on the body: s runs tail to nose, th is the angle round the cross-section. */
 function surface(s, th, out = new THREE.Vector3()) {
@@ -145,7 +146,7 @@ function buildWheels() {
   return mergeGeometries(parts);
 }
 
-// ---- Light that travels with a car -----------------------------------------
+// ---- The cars, and the light that travels with them ------------------------
 const TRAIL_N = 18;
 
 export function createCars(envMap) {
@@ -243,7 +244,7 @@ export function createCars(envMap) {
   const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0).setPosition(0, -1e4, 0);
 
   /**
-   * @param {Array} states one per car: { x, z, heading, pitch, paint, glow, lights, lamp, brake, speed, history }
+   * @param {Array} states one per car: { x, z, heading, pitch, roll, paint, glow, glowAmount, lights, lamp, brake, speed, history }
    *   `history(k)` returns the car's pose k steps back in time, for the trails. A missing state hides the car.
    * @param glows the shared glow pool
    */

@@ -80,7 +80,11 @@ export function createGlows(max = 900) {
   };
 }
 
-/** Additive cone: a beam of light made visible by the rain falling through it. */
+/**
+ * Additive cone: a beam of light made visible by the rain falling through it.
+ * A mesh using this must have setColorAt called before its first render: three
+ * only declares instanceColor once the mesh has instance colours.
+ */
 export function coneMaterial(strength = 0.06) {
   return new THREE.ShaderMaterial({
     uniforms: { ...U, uStrength: { value: strength } },
@@ -125,7 +129,7 @@ export function coneMaterial(strength = 0.06) {
 /** A unit cone along +Z: narrow end at the origin, length 1, far radius 1. */
 export const coneGeometry = () => new THREE.CylinderGeometry(0.04, 1, 1, 20, 6, true).rotateX(-Math.PI / 2).translate(0, 0, 0.5);
 
-/** The Intent: a column of light in an empty lot. The genre calls it a mission marker. */
+/** The Intent: a column of light in an empty lot. */
 export function createBeam() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { ...U },

@@ -1,8 +1,10 @@
 import * as THREE from 'three';
+import { CARS } from '../choreo.js';
 import { ST, LANE, SPREAD, TOLL, DEPLOY, UNIT_COLORS, COLORS, LAMP_Z0, LAMP_Z1 } from '../layout.js';
 
-export const MAX_CARS = 14;
+export const MAX_CARS = CARS;
 
+// A number as a GLSL float literal: 3 becomes 3.0
 const f = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
 const vec4s = (n, fill) => Array.from({ length: n }, () => new THREE.Vector4(...fill));
 
@@ -77,6 +79,7 @@ export const SHARED = /* glsl */ `
   }
 
   // Street lamps are placed by arithmetic, so their light needs no light objects.
+  // Mirrors lampPosts() in layout.js, including the 40 m spacing and the gap at gate 2.
   vec3 lamps(vec3 wp, vec3 n) {
     vec3 sum = vec3(0.0);
     float z = wp.z;

@@ -2,13 +2,13 @@
 // drawn from the same functions that place them in the world.
 
 import { ST, UNIT_COLORS, COLORS, GRID_X, GRID_Z, RING_R, laneX, clamp } from './layout.js';
-import { carPose, CARS, AI, ORBITAL, world } from './choreo.js';
+import { carPose, CARS, AI, ORBITAL, T, world } from './choreo.js';
 
 const TAU = Math.PI * 2;
 const SCALE = 0.4; // pixels per metre
 
 export function createMinimap(canvas) {
-  const S = 176;
+  const S = 176; // CSS pixels; matches #radar canvas in style.css
   const dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = canvas.height = S * dpr;
   const ctx = canvas.getContext('2d');
@@ -17,6 +17,7 @@ export function createMinimap(canvas) {
   /** @param focus world point at the centre of the map; @param phase the phase colour */
   function draw(t, focus, phase) {
     const w = world(t);
+    // +Z is up the map, so +X runs to the left: the city seen from above, not mirrored
     const X = (wx) => R - (wx - focus.x) * SCALE;
     const Y = (wz) => R - (wz - focus.z) * SCALE;
     const span = R / SCALE + 20;
@@ -127,7 +128,8 @@ export function createMinimap(canvas) {
     ctx.restore();
 
     // Where to next: a diamond, held on the rim until it is on the map
-    const next = t < 28.8 || t > 96.6 ? [0, ST.lot] : w.gate1 < 0.5 ? [0, ST.gate1] : w.gate2 < 0.5 ? [0, ST.gate2] : [0, ST.towers - 20];
+    // Back to the lot from 96.6, the cut to the pulse on the orbital road
+    const next = t < T.depart || t > 96.6 ? [0, ST.lot] : w.gate1 < 0.5 ? [0, ST.gate1] : w.gate2 < 0.5 ? [0, ST.gate2] : [0, ST.towers - 20];
     let dx = -(next[0] - focus.x) * SCALE;
     let dy = -(next[1] - focus.z) * SCALE;
     const d = Math.hypot(dx, dy);

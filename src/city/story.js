@@ -1,5 +1,6 @@
-// The narrative laid over the night. Times are seconds on the timeline and
-// line up with the beats in choreo.js.
+// The narrative laid over the night. Times are seconds on the timeline. Those
+// not taken from T are typed by hand to match choreo.js: objectives change on
+// camera cuts and Operations starts on the 78 cut.
 
 import { T } from './choreo.js';
 

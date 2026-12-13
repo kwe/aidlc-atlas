@@ -111,7 +111,7 @@ export function createProps() {
       box(0, 70, tz, 29.2, 2.2, 2.6, [0.13, 0.13, 0.15]);
       box(0, 52, tz, 29.2, 1.4, 2.2, [0.13, 0.13, 0.15]);
     }
-    // Deck edge and piers
+    // Deck edges, lit violet
     for (const sx of [-1, 1]) box(sx * 13.3, -0.2, mid, 0.7, 1.0, ST.bridge1 - ST.bridge0, [0.1, 0.1, 0.11], scaled(violet, 0.35));
   }
 
@@ -206,7 +206,7 @@ export function createProps() {
   mesh.frustumCulled = false;
   group.add(mesh);
 
-  // Light cones under every lamp
+  // Light cones under the lamp posts; the ring and orbital lamps have none
   const coneMesh = new THREE.InstancedMesh(coneGeometry(), coneMaterial(0.026), cones.length);
   const down = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0));
   const c = new THREE.Color();
@@ -251,7 +251,8 @@ export function createProps() {
         float edge = smoothstep(0.86, 0.9, abs(vDeck.x)) * (1.0 - smoothstep(0.93, 0.96, abs(vDeck.x)));
         float dash = (1.0 - smoothstep(0.02, 0.05, abs(vDeck.x))) * step(fract(m / 12.0), 0.4);
         col += vec3(0.35) * (edge + dash) * up * (uGlow * 3.0 + 0.25);
-        // What Operations learned, travelling home
+        // What Operations learned, travelling home. Only the orbital road is
+        // longer than 500 m, so the ring carries no pulse.
         if (uPulse >= 0.0 && vLen > 500.0) {
           float d = (uPulse - vDeck.y) * vLen;
           float headGlow = exp(-pow(d / 15.0, 2.0)) * 3.0;

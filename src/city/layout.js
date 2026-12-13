@@ -54,10 +54,10 @@ export const LANE = 3.8; // expressway lane width
 export const SPREAD = 48; // one city block between the Unit streets
 export const TOLL = 7.5; // booth spacing at the plazas
 export const DEPLOY = 30; // spacing of the deployment towers
-export const GRID_X = 48;
-export const GRID_Z = 80;
-export const RING_R = 62;
-export const RING_H = 13;
+export const GRID_X = SPREAD; // avenue spacing: the Unit streets are avenues
+export const GRID_Z = 80; // cross-street spacing
+export const RING_R = 62; // radius of the interchange ring
+export const RING_H = 13; // height of its deck
 
 /** Spacing between neighbouring Unit lanes at station z. */
 export function laneW(z) {

@@ -1,7 +1,7 @@
 // Who is where, and what the camera sees, at any second of the night.
 // Everything here is a pure function of timeline time, so scrubbing is exact
 // and the trails, the minimap and the soundtrack can all ask about any moment.
-// No three.js in this file: it is plain numbers, and runs under Node for checks.
+// No three.js in this file: it is plain numbers, so it also runs under Node.
 
 import { ST, LOT_R, RING_H, UNIT_COLORS, COLORS, DEPLOY, laneX, laneW, clamp, lerp, sstep } from './layout.js';
 
@@ -192,6 +192,7 @@ function basePose(j, t) {
   if (t < a0) return null;
   const unit = j < 5;
   if (unit && t >= PATHS[j].depart) return PATHS[j].at(unitDist(j, t));
+  // The crew and the AI leave the picture on the 34.2 cut and come back at 62 on the slip road
   if (!unit && t >= 62) {
     const z = crewZ(j, t);
     if (z < RAMP[0]) return null;
@@ -206,7 +207,7 @@ function basePose(j, t) {
 }
 
 const PAINT = ['#151b28', '#231518', '#1f2228', '#0f1f2c', '#1b1628', '#6d1218', '#b9bec8', '#17334c', '#e6fff5'];
-const E = 0.12;
+const E = 0.12; // seconds either side, for speed and acceleration by finite difference
 
 /** Everything the renderer needs to draw car j at time t, or null if it is not in the scene. */
 export function carPose(j, t) {
@@ -311,15 +312,18 @@ const L = ST.lot;
 const orbit = (deg, r, y) => [Math.sin(deg * DEG) * r, y, L - Math.cos(deg * DEG) * r];
 
 /** Each shot: until `to`, `cam(t, u)` with u running 0..1 across the shot. */
+/** Where the camera starts. The last shot ends here, so the loop has no seam. */
+const OPENING = { p: [-150, 230, L - 500], q: [0, 30, L + 260], fov: 46 };
+
 const SHOTS = [
   {
     // Down out of the rain towards one light
     to: 10.4,
     cam: (t, u) => {
       const e = ease(u);
-      const p = mix3([-150, 230, L - 500], [-30, 14, L - 96], e);
+      const p = mix3(OPENING.p, [-30, 14, L - 96], e);
       p[0] += 46 * Math.sin(Math.PI * e);
-      return { p, q: mix3([0, 30, L + 260], [0, 5, L], e), fov: lerp(46, 40, e) };
+      return { p, q: mix3(OPENING.q, [0, 5, L], e), fov: lerp(OPENING.fov, 40, e) };
     },
   },
   {
@@ -441,11 +445,11 @@ const SHOTS = [
     },
   },
   {
-    // It lands where the night began, and the first shot is waiting
+    // Ends on the first shot's opening pose, so the loop has no seam
     to: DURATION,
     cam: (t, u) => {
       const e = ease(sstep(0.3, 1, u));
-      return { p: mix3([96, 58, L - 150], [-150, 230, L - 500], e), q: mix3([-90, 10, L + 120], [0, 30, L + 260], e), fov: lerp(42, 46, e) };
+      return { p: mix3([96, 58, L - 150], OPENING.p, e), q: mix3([-90, 10, L + 120], OPENING.q, e), fov: lerp(42, OPENING.fov, e) };
     },
   },
 ];

@@ -7,7 +7,7 @@ import { U } from './shared.js';
 import { ST, SPREAD, UNIT_COLORS, COLORS, hash } from '../layout.js';
 import { DEPLOY_TOWERS } from './buildings.js';
 
-/** Indices into uSign: a sign with state s and polarity +1 shows as uSign[s] rises, -1 as it falls. */
+/** Indices into uSign: a sign with state s and polarity +1 shows as uSign[s] rises, -1 as it falls. gantry and tower are the first of four and five slots, twelve in all. */
 export const SIGN = { gate1: 0, gate2: 1, gantry: 2, tower: 6, always: 11 };
 const FONT = '"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif';
 const LAYERS = ['DOMAIN DESIGN', 'LOGICAL DESIGN', 'CODE', 'TESTS'];

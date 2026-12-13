@@ -8,6 +8,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { U, SHARED } from './shared.js';
 import { ST, GRID_X, GRID_Z } from '../layout.js';
 
+// A number as a GLSL float literal: 3 becomes 3.0
 const f = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
 
 const vertexShader = /* glsl */ `
@@ -241,6 +242,7 @@ export function createGround(width, height) {
     clipBias: 0.002,
     shader: {
       name: 'WetGround',
+      // Reflector writes to these three by name; color is unused here but must exist
       uniforms: { tDiffuse: { value: null }, color: { value: null }, textureMatrix: { value: null } },
       vertexShader,
       fragmentShader,
@@ -248,6 +250,7 @@ export function createGround(width, height) {
   });
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, 0, 200);
+  // After construction: Reflector clones the uniforms it is handed, which would cut these off from the shared U
   Object.assign(ground.material.uniforms, U);
 
   // Mip levels are what make a rough surface's reflection soft.

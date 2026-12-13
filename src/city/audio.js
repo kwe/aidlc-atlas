@@ -550,7 +550,7 @@ export function createSoundtrack() {
   CUES.push([T.gate1, (a) => fx.confirm(a, 0)]);
   CUES.push([T.launch1, (a) => fx.launch(a, 1)]);
   T.gantry.forEach((at, k) => CUES.push([at, (a) => fx.gantry(a, k)]));
-  CUES.push([67.5, (a) => fx.swell(a)]);
+  CUES.push([67.5, (a) => fx.swell(a)]); // as the crew closes up behind the Units at the interchange
   CUES.push([T.gate2, (a) => fx.confirm(a, 2)]);
   CUES.push([T.launch2, (a) => fx.launch(a, 0.6)]);
   for (let i = 0; i < 5; i++) CUES.push([T.deploy + i * 0.5, (a) => fx.tower(a, i)]);

@@ -76,6 +76,7 @@ function generate() {
   const rnd = mulberry(20251);
   const out = [];
   const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // kind: 0 ordinary, 1 deployment tower, 2 spire, 3 warehouse
   const add = (x, z, w, d, y0, h, seed, tint, kind = 0, unit = 0, lit = 0.4) => out.push({ x, z, w, d, y0, h, seed, tint, kind, unit, lit });
 
   for (let kx = -14; kx < 14; kx++) {
@@ -247,7 +248,7 @@ export function createBuildings() {
         vec3 col;
 
         if (N.y > 0.5) {
-          // Roof: a parapet and not much else
+          // Roof: a parapet
           vec2 e = vFaceSize * 0.5 - abs(vFace);
           float parapet = 1.0 - smoothstep(0.5, 0.7, min(e.x, e.y));
           // Plant on the roof: a few housings, lighter than the felt
@@ -272,6 +273,7 @@ export function createBuildings() {
           if (kind > 0.5 && kind < 1.5) {
             // A deployment tower sleeps until its Unit arrives, then lights from the ground up
             float dp = uDeploy[int(vInfo.y + 0.5)];
+            // 190 is the tallest deployment tower: the light climbs each one from the street
             awake = smoothstep(0.0, 0.04, dp * 1.08 - (h + vBase) / 190.0);
             accent = awake;
           }

@@ -41,7 +41,7 @@ const AIR = [
   { fog: [0.016, 0.012, 0.014], glow: [0.092, 0.052, 0.03] },
   { fog: [0.012, 0.01, 0.026], glow: [0.062, 0.042, 0.1] },
 ];
-const TRAIL_DT = 0.028;
+const TRAIL_DT = 0.028; // seconds between tail-light trail samples
 
 async function boot() {
   const canvas = document.getElementById('scene');
@@ -56,7 +56,7 @@ async function boot() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.25, 6000);
-  camera.layers.enable(1); // rain and light beams: seen directly, left out of the wet-road reflection
+  camera.layers.enable(1); // layer 1: the rain and the light cones, seen directly but left out of the wet-road reflection
 
   // --- World ---------------------------------------------------------------
   const reflSize = () => [Math.max(64, Math.round(innerWidth * dpr * 0.5)), Math.max(64, Math.round(innerHeight * dpr * 0.5))];
@@ -134,7 +134,7 @@ async function boot() {
           col += vec3(texture2D(tDiffuse, uv + off).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - off).b);
         }
         col /= 8.0;
-        // Grade: cool shadows, warm highlights, a little more contrast
+        // Grade: cool shadows, warm highlights, a little more contrast, then vignette and grain
         float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
         col = mix(col, col * vec3(0.9, 1.0, 1.12), 1.0 - smoothstep(0.0, 0.35, l));
         col = mix(col, col * vec3(1.06, 1.0, 0.94), smoothstep(0.4, 1.2, l));
@@ -327,7 +327,7 @@ async function boot() {
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;
 
-    // Camera: placed by the shot, then given a hand on it
+    // Camera: the shot's pose, plus a slow handheld drift, shake on the shots that ask for it, and a little pointer parallax
     const shot = cameraAt(t);
     const sh = shot.shake || 0;
     camera.position.set(
@@ -417,6 +417,7 @@ async function boot() {
     const speed = lead ? lead.speed : 0;
     const cutAge = Math.min(...CUTS.map((c) => (t >= c ? t - c : 99)));
     grade.uniforms.uTime.value = wall;
+    // Full speed blur only on the shots that ride with the cars; a wide shot of fast cars is not itself moving fast
     grade.uniforms.uSpeed.value = sstep(18, 68, speed) * (sh ? 1 : 0.25);
     grade.uniforms.uCut.value = Math.exp(-cutAge * 9);
     grade.uniforms.uFade.value = sstep(0, 1.6, t) * (1 - sstep(DURATION - 2.0, DURATION - 0.15, t));
@@ -455,8 +456,9 @@ async function boot() {
     requestAnimationFrame(frame);
   }
 
-  // The reflection must not see the rain or the light beams.
-  camera.updateMatrixWorld();
+  // Reflector clones this camera, layers included, the first time it renders.
+  // Make the clone now and take layer 1 off it, so the wet road does not mirror
+  // the rain or the cones.
   ground.getReflectionCamera(camera).layers.set(0);
 
   // Dev handle: scrub from the console, draw without waiting for an animation frame.

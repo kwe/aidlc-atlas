@@ -1,9 +1,9 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
-// Two pages: the landscape edition at the root and the workshop edition under
-// /workshop/. Asset paths are relative so the build works at any URL prefix
-// (GitHub Pages serves it under /<repo-name>/).
+// Three pages: the landscape edition at the root, the workshop edition under
+// /workshop/ and the city edition under /city/. Asset paths are relative so the
+// build works at any URL prefix (GitHub Pages serves it under /<repo-name>/).
 export default defineConfig({
   base: './',
   build: {
