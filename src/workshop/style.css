@@ -97,7 +97,12 @@ body.idle {
   background: rgba(255, 248, 231, 0.86);
   border: 2px solid var(--ink);
   border-radius: 99px;
+  white-space: nowrap;
   transition: transform 0.15s, background 0.15s;
+}
+
+.brand-link b {
+  display: none;
 }
 
 .brand-link::after {
@@ -631,6 +636,16 @@ body.idle .hint {
 @keyframes wobble {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
+}
+
+/* Two edition links and the readout card share one line: short labels until there is room */
+@media (max-width: 1360px) {
+  .brand-link span {
+    display: none;
+  }
+  .brand-link b {
+    display: inline;
+  }
 }
 
 @media (max-width: 900px) {

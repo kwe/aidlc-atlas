@@ -1,13 +1,13 @@
 # AI-DLC Atlas
 
-Two ways of picturing the AI-Driven Development Lifecycle (AI-DLC): one continuous journey from a single Intent, through Construction, to Operations, and back round again.
+Three ways of picturing the AI-Driven Development Lifecycle (AI-DLC): one continuous journey from a single Intent, through Construction, to Operations, and back round again.
 
-| | |
-|---|---|
-| [![Title card over a crater lake drawn in glowing contour lines](docs/screenshots/01-title.jpg)](https://kwevans.dev/aidlc-atlas/) | [![Cartoon title card over a street outside a car workshop](docs/screenshots/workshop-01-title.jpg)](https://kwevans.dev/aidlc-atlas/workshop/) |
-| **[The landscape edition →](https://kwevans.dev/aidlc-atlas/)**<br>A 3D flight across a luminous night landscape. | **[The workshop edition →](https://kwevans.dev/aidlc-atlas/workshop/)**<br>A 2D cartoon of a custom car workshop. |
+| | | |
+|---|---|---|
+| [![Title card over a crater lake drawn in glowing contour lines](docs/screenshots/01-title.jpg)](https://kwevans.dev/aidlc-atlas/) | [![Cartoon title card over a street outside a car workshop](docs/screenshots/workshop-01-title.jpg)](https://kwevans.dev/aidlc-atlas/workshop/) | [![Title card over a rain-soaked city at night with one beam of light](docs/screenshots/city-01-title.jpg)](https://kwevans.dev/aidlc-atlas/city/) |
+| **[The landscape edition →](https://kwevans.dev/aidlc-atlas/)**<br>A 3D flight across a luminous night landscape. | **[The workshop edition →](https://kwevans.dev/aidlc-atlas/workshop/)**<br>A 2D cartoon of a custom car workshop. | **[The city edition →](https://kwevans.dev/aidlc-atlas/city/)**<br>A 3D night drive across a city in the rain. |
 
-Both loop, both have captions and a timeline you can scrub, and both have a soundtrack: press **M** or click **Sound**.
+All three loop, all have captions and a timeline you can scrub, and all have a soundtrack: press **M** or click **Sound**.
 
 ## The landscape edition
 
@@ -53,9 +53,36 @@ Robots and people are separate characters here, so the house rule is something y
 
 **The loop closes.** What the tower learns flies home as a paper plane and becomes the next napkin.
 
+## The city edition
+
+The same lifecycle as one night's job in an open-world driving game: a marker on the map, a crew, checkpoints, a run down the expressway and a delivery downtown. It lasts 1 minute 48 seconds and needs WebGL 2.
+
+It borrows the conventions of the genre: a chase camera, a minimap, an objective line and a banner when a checkpoint clears. The city, the cars and the name are its own.
+
+### 01 Inception
+
+| | | |
+|---|---|---|
+| ![Nine cars in a horseshoe round a beam of light, with lines of light fanning out across the tarmac](docs/screenshots/city-02-mob-elaboration.jpg) | ![Five cars seen from the air, each on its own street behind a line of its own colour](docs/screenshots/city-03-units.jpg) | ![A toll plaza with a red sign reading Checkpoint, human approval required](docs/screenshots/city-04-checkpoint.jpg) |
+| **Intent and Mob Elaboration.** The Intent is a marker in an empty lot. The crew parks round it; the car with mint lights is the AI. It throws routes out across the tarmac by the dozen, and people cut them back. | **Units.** Five routes survive. Each one is a Unit, with a car, a colour and a street of its own. | **Human validation.** Every lane stops at the checkpoint. The sign stays red until someone accountable approves, then the barriers lift. |
+
+### 02 Construction
+
+| | |
+|---|---|
+| ![Five cars abreast on an expressway, driving towards a gantry sign that reads 03 Code](docs/screenshots/city-05-bolts.jpg) | ![Cars joining the expressway under a ring-shaped flyover](docs/screenshots/city-06-mob-construction.jpg) |
+| **Bolts: design, then code.** The five Units run the expressway flat out. Each Bolt passes four gantries in order: domain design, logical design, code, tests. A gantry turns from amber to mint as it validates. | **Mob Construction.** At the interchange the crew and the AI come down the slip road and fall in behind the Units. |
+
+### 03 Operations
+
+| | |
+|---|---|
+| ![Towers outlined in neon above a city at night](docs/screenshots/city-07-operations.jpg) | ![A pulse of mint light on an elevated road heading for a beam of light in an empty lot](docs/screenshots/city-08-loop.jpg) |
+| **Deployment and observation.** After a second checkpoint the Units cross the bridge, and each one lights a tower downtown in its own colour. A helicopter searchlight sweeps the towers from above. | **The loop closes.** What Operations learns travels the orbital road back to the lot as a pulse of light, and the marker lights again for the next job. |
+
 ## Controls
 
-The same in both editions.
+The same in all three editions.
 
 | Key | Action |
 |---|---|
@@ -79,17 +106,17 @@ npm install
 npm run dev
 ```
 
-The landscape edition is served at `/` and the workshop edition at `/workshop/`. `npm run build` writes both to `dist/`.
+The landscape edition is served at `/`, the workshop edition at `/workshop/` and the city edition at `/city/`. `npm run build` writes all three to `dist/`.
 
 ## How it is made
 
-The only runtime dependency is [three.js](https://threejs.org/), plus fonts. [Vite](https://vite.dev/) builds the two pages.
+The only runtime dependency is [three.js](https://threejs.org/), plus fonts. [Vite](https://vite.dev/) builds the three pages.
 
 **Shared**
 
-- `src/hud.js` runs the captions, pinned labels, readouts and timeline for both editions. It knows nothing about how a scene is drawn, only how to turn an anchor into a screen position.
-- Both soundtracks are synthesised live with the Web Audio API, with no audio files.
-- In both, everything on screen depends only on the timeline time, so scrubbing is exact.
+- `src/hud.js` runs the captions, pinned labels, readouts and timeline for all three editions. It knows nothing about how a scene is drawn, only how to turn an anchor into a screen position.
+- The soundtracks are synthesised live with the Web Audio API, with no audio files.
+- In all three, everything that tells the story depends only on the timeline time, so scrubbing is exact.
 
 **Landscape** (`src/`, `src/world/`)
 
@@ -103,6 +130,15 @@ The only runtime dependency is [three.js](https://threejs.org/), plus fonts. [Vi
 - Plain Canvas 2D, drawn with a small toolkit of flat fills and inked outlines (`draw.js`).
 - `script.js` is the choreography: where every crate, part, car and person is at any second, and the camera move.
 - `world.js` draws the scenery, `acts.js` the action, `characters.js` and `cars.js` the cast.
+- The narrative is in `story.js`.
+
+**City** (`src/city/`, `src/city/world/`)
+
+- `choreo.js` is the choreography: where every car, barrier, sign and light is at any second, and the camera, which cuts between shots like a film.
+- The ground is one plane with a planar reflection (`world/ground.js`). Its shader draws the roads, markings, puddles, lamp pools, headlight pools and route lines from world position, so the wet road needs no textures.
+- Buildings, street furniture and cars are instanced. Windows, shopfronts and neon are drawn in the building shader (`world/buildings.js`), and the cars are one lofted body with a clearcoat paint material (`world/cars.js`).
+- Lens glows, beams in the rain and tail-light trails are additive sprites and cones (`world/fx.js`). Post-processing is bloom plus a pass for speed blur, colour fringing, grain and grade.
+- There are no models or image files: geometry, materials and sign lettering are all generated when the page loads.
 - The narrative is in `story.js`.
 
 ## Deployment
