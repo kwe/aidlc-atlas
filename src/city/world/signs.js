@@ -18,6 +18,8 @@ export async function createSigns() {
   const faces = Promise.all([document.fonts.load(`700 96px ${FONT}`), document.fonts.load(`italic 700 96px ${FONT}`)]);
   await Promise.race([faces.catch(() => {}), new Promise((done) => setTimeout(done, 2500))]);
   const SIZE = 2048;
+  // A fallback face is wider than the display face. Drawn smaller, every word still fits the atlas.
+  const fit = document.fonts.check(`700 96px ${FONT}`) ? 1 : 0.74;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = SIZE;
   const ctx = canvas.getContext('2d');
@@ -28,9 +30,10 @@ export async function createSigns() {
   let rowH = 0;
   const cache = new Map();
   /** Draws a word into the atlas once and returns where it is. */
-  const word = (text, size = 96, italic = false) => {
-    const key = `${text}|${size}|${italic}`;
+  const word = (text, nominal = 96, italic = false) => {
+    const key = `${text}|${nominal}|${italic}`;
     if (cache.has(key)) return cache.get(key);
+    const size = Math.round(nominal * fit);
     ctx.font = `${italic ? 'italic ' : ''}700 ${size}px ${FONT}`;
     ctx.letterSpacing = `${Math.round(size * 0.04)}px`;
     const w = Math.ceil(ctx.measureText(text).width) + 8;

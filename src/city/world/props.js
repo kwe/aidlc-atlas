@@ -255,7 +255,7 @@ export function createProps() {
         // longer than 500 m, so the ring carries no pulse.
         if (uPulse >= 0.0 && vLen > 500.0) {
           float d = (uPulse - vDeck.y) * vLen;
-          float headGlow = exp(-pow(d / 15.0, 2.0)) * 3.0;
+          float headGlow = exp(-sq(d / 15.0)) * 3.0;
           float tail = d > 0.0 ? exp(-d / 260.0) * 1.1 : 0.0;
           col += uMint * (headGlow + tail) * (0.6 + 0.4 * up);
         }

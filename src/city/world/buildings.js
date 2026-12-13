@@ -300,7 +300,7 @@ export function createBuildings() {
             float lampOn = step(0.42, hash11(bid * 7.3 + vSeed * 5.0));
             float lampH = min(H - 0.8, 5.4);
             float below = max(lampH - h, 0.0);
-            float wash = exp(-pow(dx / (0.45 + below * 0.5), 2.0)) * exp(-below * 0.3) * step(h, lampH);
+            float wash = exp(-sq(dx / (0.45 + below * 0.5))) * exp(-below * 0.3) * step(h, lampH);
             vec3 lc = mix(vec3(1.0, 0.6, 0.26), vec3(0.6, 0.86, 1.0), step(0.55, s2));
             float door = step(abs(dx), bayW * 0.3) * step(h, 3.9) * step(0.45, hash11(bid * 3.9 + vSeed));
             col *= 1.0 - 0.5 * door * (0.55 + 0.45 * step(0.5, fract(h * 2.4)));
@@ -325,8 +325,8 @@ export function createBuildings() {
             vec2 id = floor(uv);
             vec2 fr = fract(uv);
             vec2 aa = fwidth(uv) * 1.2;
-            float win = smoothstep(lo.x - aa.x, lo.x + aa.x, fr.x) * smoothstep(hi.x + aa.x, hi.x - aa.x, fr.x)
-                      * smoothstep(lo.y - aa.y, lo.y + aa.y, fr.y) * smoothstep(hi.y + aa.y, hi.y - aa.y, fr.y);
+            float win = smoothstep(lo.x - aa.x, lo.x + aa.x, fr.x) * (1.0 - smoothstep(hi.x - aa.x, hi.x + aa.x, fr.x))
+                      * smoothstep(lo.y - aa.y, lo.y + aa.y, fr.y) * (1.0 - smoothstep(hi.y - aa.y, hi.y + aa.y, fr.y));
             // A room runs several windows wide, and some parts of a building work later than others
             float wide = 1.0 + floor(hash11(id.y * 5.7 + vSeed * 3.0) * 4.0);
             vec2 room = vec2(floor((id.x + floor(hash11(id.y * 2.9 + vSeed) * 4.0)) / wide), id.y);

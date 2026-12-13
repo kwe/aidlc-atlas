@@ -105,7 +105,7 @@ export function createMinimap(canvas) {
       if (!p) continue;
       ctx.save();
       ctx.translate(X(p.x), Y(p.z));
-      ctx.rotate(p.heading);
+      ctx.rotate(-p.heading);
       ctx.fillStyle = j < 5 ? UNIT_COLORS[j] : j === AI ? COLORS.mint : '#f4f6fa';
       ctx.beginPath();
       ctx.moveTo(0, -5.2);

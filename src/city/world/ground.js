@@ -156,10 +156,10 @@ const fragmentShader = /* glsl */ `
       float fd = dot(r, fwd);
       float sd = dot(r, vec2(fwd.y, -fwd.x));
       float a = max(fd - 1.7, 0.0);
-      float cone = exp(-pow(sd / (0.9 + 0.26 * a), 2.0)) * smoothstep(0.0, 5.0, a) * exp(-a * 0.035) / (1.0 + a * a * 0.002);
+      float cone = exp(-sq(sd / (0.9 + 0.26 * a))) * smoothstep(0.0, 5.0, a) * exp(-a * 0.035) / (1.0 + a * a * 0.002);
       head += cone * cl.a;
       float bk = max(-fd - 2.0, 0.0);
-      L += vec3(1.0, 0.04, 0.02) * exp(-pow(sd / 1.5, 2.0)) * exp(-bk * 0.4) * step(fd, -1.9) * 4.5 * cl.a;
+      L += vec3(1.0, 0.04, 0.02) * exp(-sq(sd / 1.5)) * exp(-bk * 0.4) * step(fd, -1.9) * 4.5 * cl.a;
       float dbox = length(max(abs(vec2(sd, fd)) - vec2(0.82, 2.05), 0.0));
       ao *= 1.0 - 0.8 * exp(-dbox * 2.6);
       L += cl.rgb * exp(-dbox * 1.05) * 24.0;
@@ -186,7 +186,7 @@ const fragmentShader = /* glsl */ `
         float line = stripe(abs(ang - th) * lotR, 0.11) * step(6.0, lotR) * (1.0 - smoothstep(len - 5.0, len, lotR)) * step(0.001, grow);
         float cutAt = 0.1 + 0.75 * hash11(fk * 5.13 + 2.0);
         float alive = 1.0 - smoothstep(cutAt, cutAt + 0.05, uPrune);
-        float cutFlash = exp(-pow((uPrune - cutAt - 0.02) / 0.035, 2.0));
+        float cutFlash = exp(-sq((uPrune - cutAt - 0.02) / 0.035));
         float tip = exp(-abs(lotR - len + 5.0) * 0.5) * (1.0 - grow) * 3.0;
         glow += (uMint * alive * (1.5 + tip) + vec3(1.0, 0.12, 0.06) * cutFlash * 3.0) * line;
       }
@@ -215,7 +215,7 @@ const fragmentShader = /* glsl */ `
       float ph = fract(uTime * 0.9 + hash21(cell));
       vec2 o = (vec2(hash21(cell + 3.0), hash21(cell + 7.0)) - 0.5) * 0.5;
       float rr = length(cp - o);
-      wob += normalize(cp - o + 1e-4) * sin((rr - ph * 0.55) * 46.0) * exp(-pow((rr - ph * 0.55) * 9.0, 2.0)) * (1.0 - ph) * 2.2 * pud * (1.0 - water);
+      wob += normalize(cp - o + 1e-4) * sin((rr - ph * 0.55) * 46.0) * exp(-sq((rr - ph * 0.55) * 9.0)) * (1.0 - ph) * 2.2 * pud * (1.0 - water);
     }
     if (water > 0.5) {
       wob = vec2(fbm(p * 0.09 + vec2(uTime * 0.05, uTime * 0.11)), fbm(p * 0.13 - vec2(uTime * 0.08, 0.0) + 9.0)) - 0.5;

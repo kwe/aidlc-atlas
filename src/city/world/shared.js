@@ -30,6 +30,8 @@ export const U = {
 
 /** GLSL shared by every shader: noise, the road layout, lamps and fog. */
 export const SHARED = /* glsl */ `
+  // pow() is undefined for a negative base, so squares are written out
+  float sq(float v) { return v * v; }
   #define MAX_CARS ${MAX_CARS}
   uniform float uTime;
   uniform float uT;

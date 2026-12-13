@@ -41,6 +41,8 @@ const AIR = [
   { fog: [0.016, 0.012, 0.014], glow: [0.092, 0.052, 0.03] },
   { fog: [0.012, 0.01, 0.026], glow: [0.062, 0.042, 0.1] },
 ];
+// Reduced motion: no camera shake, speed blur or flash on a cut
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TRAIL_DT = 0.028; // seconds between tail-light trail samples
 
 async function boot() {
@@ -329,7 +331,7 @@ async function boot() {
 
     // Camera: the shot's pose, plus a slow handheld drift, shake on the shots that ask for it, and a little pointer parallax
     const shot = cameraAt(t);
-    const sh = shot.shake || 0;
+    const sh = calm ? 0 : shot.shake || 0;
     camera.position.set(
       shot.p[0] + Math.sin(wall * 0.41) * 0.05 + (Math.sin(wall * 23.0) * 0.012 + Math.sin(wall * 37.0) * 0.008) * sh,
       shot.p[1] + Math.sin(wall * 0.33 + 2.0) * 0.035 + (Math.sin(wall * 29.0) * 0.014 + Math.sin(wall * 47.0) * 0.007) * sh,
@@ -418,8 +420,8 @@ async function boot() {
     const cutAge = Math.min(...CUTS.map((c) => (t >= c ? t - c : 99)));
     grade.uniforms.uTime.value = wall;
     // Full speed blur only on the shots that ride with the cars; a wide shot of fast cars is not itself moving fast
-    grade.uniforms.uSpeed.value = sstep(18, 68, speed) * (sh ? 1 : 0.25);
-    grade.uniforms.uCut.value = Math.exp(-cutAge * 9);
+    grade.uniforms.uSpeed.value = calm ? 0 : sstep(18, 68, speed) * (sh ? 1 : 0.25);
+    grade.uniforms.uCut.value = calm ? 0 : Math.exp(-cutAge * 9);
     grade.uniforms.uFade.value = sstep(0, 1.6, t) * (1 - sstep(DURATION - 2.0, DURATION - 0.15, t));
     rain.material.uniforms.uSpeed.value = speed;
 

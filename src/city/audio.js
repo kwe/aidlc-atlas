@@ -284,6 +284,8 @@ export function createSoundtrack() {
 
   function padVoice(note, t0, dur, level, pan, wide) {
     const g = ctx.createGain();
+    // Silent from birth: a seek can cancel the ramp below before it starts
+    g.gain.value = 0;
     g.gain.setValueAtTime(0, t0);
     g.gain.linearRampToValueAtTime(level, t0 + 2.2);
     g.gain.setValueAtTime(level, t0 + dur - 0.4);
@@ -613,6 +615,7 @@ export function createSoundtrack() {
   function pump() {
     if (!enabled || !ctx) return;
     const now = ctx.currentTime;
+    if (now < holdUntil) return;
     if (nextStep < now) nextStep = now + 0.05; // recover after a stalled timer
     while (nextStep < now + 0.3) {
       try {
@@ -625,7 +628,10 @@ export function createSoundtrack() {
     }
   }
 
-  // After a seek: fade the old chords and start a fresh one in the new phase
+  // After a seek: fade the old chords and start a fresh one in the new phase.
+  // The restart waits until the seeking stops, or a held arrow key would start
+  // a chord and a kick on every repeat.
+  let holdUntil = 0;
   function resync(now) {
     for (const c of liveChords) {
       if (c.g.gain.cancelAndHoldAtTime) c.g.gain.cancelAndHoldAtTime(now);
@@ -634,7 +640,8 @@ export function createSoundtrack() {
     }
     liveChords = [];
     stepIndex = Math.ceil(stepIndex / STEPS_PER_CHORD) * STEPS_PER_CHORD;
-    nextStep = now + 0.06;
+    holdUntil = now + 0.2;
+    nextStep = holdUntil + 0.05;
   }
 
   // --- Public ---------------------------------------------------------------

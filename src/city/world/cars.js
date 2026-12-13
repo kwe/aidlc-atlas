@@ -180,15 +180,21 @@ export function createCars(envMap) {
     group.add(m);
     return m;
   };
-  const paint = instanced(body.paint, paintMat);
+  // Coloured per car. Seeded now, because three recompiles a material the first time its mesh gains instance colours.
+  const tinted = (geo, mat) => {
+    const m = instanced(geo, mat);
+    for (let i = 0; i < MAX_CARS; i++) m.setColorAt(i, new THREE.Color(0));
+    return m;
+  };
+  const paint = tinted(body.paint, paintMat);
   const dark = instanced(body.dark, darkMat);
   const wheels = instanced(buildWheels(), wheelMat);
 
   // Head lamps sweep back along the wings; the tail lamp is one bar across the car.
   const headGeo = mergeGeometries([patch(0.925, 0.975, 0.1, 0.62, 3, 10), patch(0.925, 0.975, Math.PI - 0.62, Math.PI - 0.1, 3, 10)]);
   const tailGeo = patch(0.022, 0.05, 0.22, Math.PI - 0.22, 2, 28);
-  const head = instanced(headGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
-  const tail = instanced(tailGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+  const head = tinted(headGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+  const tail = tinted(tailGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
 
   // Light cones: the beam of each pair of head lamps, seen in the rain
   const cones = new THREE.InstancedMesh(coneGeometry(), coneMaterial(0.022), MAX_CARS);
