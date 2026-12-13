@@ -112,6 +112,7 @@ body.idle {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   color: rgba(234, 244, 246, 0.8);
   border: 1px solid var(--faint);
   border-radius: 99px;
@@ -748,6 +749,13 @@ body.idle .hint {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: rgba(240, 248, 250, 0.92);
+}
+
+/* Two edition links and four readouts do not fit one line on a small laptop */
+@media (max-width: 1100px) {
+  .brand-link span {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {

@@ -640,7 +640,7 @@ export function createSoundtrack() {
     }
     liveChords = [];
     stepIndex = Math.ceil(stepIndex / STEPS_PER_CHORD) * STEPS_PER_CHORD;
-    holdUntil = now + 0.2;
+    holdUntil = now + 0.3;
     nextStep = holdUntil + 0.05;
   }
 

@@ -639,7 +639,7 @@ body.idle .hint {
 }
 
 /* Two edition links and the readout card share one line: short labels until there is room */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .brand-link span {
     display: none;
   }

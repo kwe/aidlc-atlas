@@ -18,11 +18,14 @@ export async function createSigns() {
   const faces = Promise.all([document.fonts.load(`700 96px ${FONT}`), document.fonts.load(`italic 700 96px ${FONT}`)]);
   await Promise.race([faces.catch(() => {}), new Promise((done) => setTimeout(done, 2500))]);
   const SIZE = 2048;
-  // A fallback face is wider than the display face. Drawn smaller, every word still fits the atlas.
-  const fit = document.fonts.check(`700 96px ${FONT}`) ? 1 : 0.74;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = SIZE;
   const ctx = canvas.getContext('2d');
+  // A fallback face is wider than the display face. Lettering shrinks by the
+  // same ratio, so every word still fits the atlas. The probe string is 985 px
+  // wide in Barlow Condensed.
+  ctx.font = `700 96px ${FONT}`;
+  const fit = Math.min(1, 1000 / ctx.measureText('CHECKPOINT APPROVED 0123').width);
   ctx.fillStyle = '#fff';
   ctx.textBaseline = 'alphabetic';
   let px = 4;
