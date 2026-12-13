@@ -83,7 +83,7 @@ function buildBody() {
       const b = i * NA + ((j + 1) % NA);
       const c = (i + 1) * NA + j;
       const d = (i + 1) * NA + ((j + 1) % NA);
-      (side || screen || rear || sill || arch ? dark : paint).push(a, c, b, b, c, d);
+      (side || screen || rear || sill || arch ? dark : paint).push(a, b, c, b, d, c);
     }
   }
   const base = new THREE.BufferGeometry();

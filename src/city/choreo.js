@@ -438,7 +438,8 @@ const SHOTS = [
     // The lesson goes home: riding the pulse back along the orbital road
     to: 101.8,
     cam: (t, u) => {
-      const k = clamp((t - T.pulse[0]) / (T.pulse[1] - T.pulse[0]), 0, 1);
+      // The same eased progress as world().pulse, so the light stays in frame
+      const k = ease(clamp((t - T.pulse[0]) / (T.pulse[1] - T.pulse[0]), 0, 1));
       const a = orbitalPoint(k);
       const b = orbitalPoint(Math.min(k + 0.07, 1));
       return { p: [a[0] + lerp(9, -7, u), a[1] + lerp(5.5, 9.5, u), a[2] + lerp(46, 30, u)], q: [b[0], b[1] + 1.5, b[2]], fov: lerp(50, 66, sstep(0.1, 0.6, u)), shake: 0.6 * sstep(0.12, 0.3, u) };

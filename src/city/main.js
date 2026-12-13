@@ -390,7 +390,7 @@ async function boot() {
     }
     if (w.pulse >= 0) {
       const p = orbitalPoint(w.pulse);
-      glows.add(p[0], p[1] + 1.2, p[2], 0.4, 1.9, 1.35, 15, 4.2, 1);
+      glows.add(p[0], p[1] + 1.2, p[2], 0.4, 1.9, 1.35, 10, 3.2, 1);
     }
     // From across the city the Intent is a single point of light
     const far = w.beam * sstep(120, 420, Math.hypot(camera.position.x, camera.position.z - ST.lot));
