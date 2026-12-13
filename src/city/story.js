@@ -16,7 +16,7 @@ export const CAPTIONS = [
     to: 18.2,
     kicker: 'Inception',
     title: 'Intent',
-    body: 'Every job starts as one line of purpose. A single marker in an empty lot, in a city with no route to it yet.',
+    body: 'Every job starts as one line of purpose. A road map on a board in an empty lot. The destination is marked, and no route is drawn yet.',
   },
   {
     from: 19,
@@ -79,7 +79,7 @@ export const CAPTIONS = [
     to: 105.6,
     kicker: 'And again',
     title: 'The loop closes',
-    body: 'What Operations learns takes the orbital road home, and lights the next Intent.',
+    body: 'What Operations learns takes the orbital road home, where a clean map is lit for the next Intent.',
   },
 ];
 

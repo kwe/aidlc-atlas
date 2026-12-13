@@ -31,7 +31,7 @@ const fragmentShader = /* glsl */ `
   uniform vec4 uCarLight[MAX_CARS];
   uniform vec3 uUnitColor[5];
   uniform vec3 uMint;
-  uniform float uBeam;
+  uniform float uIntent;
   uniform float uRouteHead;
   uniform float uProposal;
   uniform float uPrune;
@@ -141,7 +141,8 @@ const fragmentShader = /* glsl */ `
     // ---- Light ---------------------------------------------------------
     vec3 N = vec3(0.0, 1.0, 0.0);
     vec3 L = uGlow * 1.1 + lamps(vWorld, N);
-    L += vec3(0.2, 0.8, 1.0) * uBeam * 9.0 / (lotR * lotR * 0.3 + 16.0);
+    // The lamps on the Intent's map board
+    L += vec3(1.0, 0.86, 0.66) * min(uIntent, 1.5) * 7.0 / (lotR * lotR * 0.3 + 16.0);
     // Shop windows spill onto the pavement
     L += vec3(0.9, 0.75, 0.6) * 0.5 * block * exp(-min(gx - 5.5, gz - 6.5) * 0.45);
 
@@ -172,9 +173,6 @@ const fragmentShader = /* glsl */ `
 
     // ---- Things drawn in light on the ground ---------------------------
     vec3 glow = vec3(0.0);
-    // The Intent marker
-    glow += vec3(0.25, 0.85, 1.0) * uBeam * (stripe(abs(lotR - 3.4), 0.1) * 3.0 + stripe(abs(lotR - 4.6), 0.035) * 1.2 + 0.9 * exp(-lotR * 0.55));
-
     // The AI's proposals fan out from the Intent; people cut them back
     if (lotR < 110.0 && uProposal > 0.001) {
       float ang = atan(x, z - LOT);

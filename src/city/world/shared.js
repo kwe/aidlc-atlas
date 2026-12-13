@@ -5,7 +5,7 @@ import { ST, LANE, SPREAD, TOLL, DEPLOY, UNIT_COLORS, COLORS, LAMP_Z0, LAMP_Z1 }
 export const MAX_CARS = CARS;
 
 // A number as a GLSL float literal: 3 becomes 3.0
-const f = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
+export const f = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
 const vec4s = (n, fill) => Array.from({ length: n }, () => new THREE.Vector4(...fill));
 
 /** Uniforms shared by every material. Spread `...U` into a material's uniforms. */
@@ -20,7 +20,8 @@ export const U = {
   uCarLight: { value: vec4s(MAX_CARS, [0, 0, 0, 0]) },
   uUnitColor: { value: UNIT_COLORS.map((c) => new THREE.Color(c)) },
   uMint: { value: new THREE.Color(COLORS.mint) },
-  uBeam: { value: 1 }, // the Intent marker
+  uIntent: { value: 1 }, // how brightly the Intent's map board is lit
+  uInk: { value: 1 }, // the routes drawn on it, wiped for the next job
   uRouteHead: { value: -1e5 }, // station the route lines have been drawn to
   uProposal: { value: 0 }, // the AI's proposals fanning out across the lot
   uPrune: { value: 0 }, // people cutting them back to five

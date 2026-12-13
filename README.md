@@ -63,8 +63,8 @@ It borrows the conventions of the genre: a chase camera, a minimap, an objective
 
 | | | |
 |---|---|---|
-| ![Nine cars in a horseshoe round a beam of light, with lines of light fanning out across the tarmac](docs/screenshots/city-02-mob-elaboration.jpg) | ![Five cars seen from the air, each on its own street behind a line of its own colour](docs/screenshots/city-03-units.jpg) | ![A toll plaza with a red sign reading Checkpoint, human approval required](docs/screenshots/city-04-checkpoint.jpg) |
-| **Intent and Mob Elaboration.** The Intent is a marker in an empty lot. The crew parks round it; the car with mint lights is the AI. It throws routes out across the tarmac by the dozen, and people cut them back. | **Units.** Five routes survive. Each one is a Unit, with a car, a colour and a street of its own. | **Human validation.** Every lane stops at the checkpoint. The sign stays red until someone accountable approves, then the barriers lift. |
+| ![Nine cars in a horseshoe in front of a floodlit road map on a board, with lines of light fanning out across the tarmac](docs/screenshots/city-02-mob-elaboration.jpg) | ![Five cars seen from the air, each on its own street behind a line of its own colour](docs/screenshots/city-03-units.jpg) | ![A toll plaza with a red sign reading Checkpoint, human approval required](docs/screenshots/city-04-checkpoint.jpg) |
+| **Intent and Mob Elaboration.** The Intent is a road map on a floodlit board in an empty lot, with the destination marked and no route drawn. The crew parks in front of it; the car with mint lights is the AI. It throws routes out across the tarmac by the dozen, and people cut them back. The five that survive are inked on the map, and the Units drive out underneath it. | **Units.** Five routes survive. Each one is a Unit, with a car, a colour and a street of its own. | **Human validation.** Every lane stops at the checkpoint. The sign stays red until someone accountable approves, then the barriers lift. |
 
 ### 02 Construction
 
@@ -77,8 +77,8 @@ It borrows the conventions of the genre: a chase camera, a minimap, an objective
 
 | | |
 |---|---|
-| ![Towers outlined in neon above a city at night](docs/screenshots/city-07-operations.jpg) | ![A pulse of mint light on an elevated road heading for a beam of light in an empty lot](docs/screenshots/city-08-loop.jpg) |
-| **Deployment and observation.** After a second checkpoint the Units cross the bridge, and each one lights a tower downtown in its own colour. A helicopter searchlight sweeps the towers from above. | **The loop closes.** What Operations learns travels the orbital road back to the lot as a pulse of light, and the marker lights again for the next job. |
+| ![Towers outlined in neon above a city at night](docs/screenshots/city-07-operations.jpg) | ![A pulse of mint light on an elevated road heading for a floodlit board in an empty lot](docs/screenshots/city-08-loop.jpg) |
+| **Deployment and observation.** After a second checkpoint the Units cross the bridge, and each one lights a tower downtown in its own colour. A helicopter searchlight sweeps the towers from above. | **The loop closes.** What Operations learns travels the orbital road back to the lot as a pulse of light, and the board lights up over a clean map for the next job. |
 
 ## Controls
 
@@ -137,6 +137,7 @@ The only runtime dependency is [three.js](https://threejs.org/), plus fonts. [Vi
 - `choreo.js` is the choreography: where every car, barrier, sign and light is at any second, and the camera, which cuts between shots like a film.
 - The ground is one plane with a planar reflection (`world/ground.js`). Its shader draws the roads, markings, puddles, lamp pools, headlight pools and route lines from world position, so the wet road needs no textures.
 - Buildings, street furniture and cars are instanced. Windows, shopfronts and neon are drawn in the building shader (`world/buildings.js`), and the cars are one lofted body with a clearcoat paint material (`world/cars.js`).
+- The Intent's map is drawn by a shader from the same road layout as the ground, so its routes are the real ones (`world/intent.js`).
 - Lens glows, beams in the rain and tail-light trails are additive sprites and cones (`world/fx.js`). Post-processing is bloom plus a pass for speed blur, colour fringing, grain and grade.
 - There are no models or image files: geometry, materials and sign lettering are all generated when the page loads.
 - The narrative is in `story.js`.

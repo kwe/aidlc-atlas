@@ -96,7 +96,7 @@ export function createMinimap(canvas) {
     ctx.strokeStyle = COLORS.inception;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(X(0), Y(ST.lot), 4 + pulse * 3 * w.beam, 0, TAU);
+    ctx.arc(X(0), Y(ST.lot), 4 + pulse * 3 * w.intent, 0, TAU);
     ctx.stroke();
 
     // Everyone on the job
