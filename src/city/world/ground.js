@@ -5,11 +5,9 @@
 
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { U, SHARED } from './shared.js';
+import { U, SHARED, f } from './shared.js';
 import { ST, GRID_X, GRID_Z } from '../layout.js';
 
-// A number as a GLSL float literal: 3 becomes 3.0
-const f = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
 
 const vertexShader = /* glsl */ `
   uniform mat4 textureMatrix;

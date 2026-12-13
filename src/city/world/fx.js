@@ -1,9 +1,8 @@
-// Light with no surface of its own: lens glows, beams in the rain, the Intent
-// marker, the helicopters and their searchlights.
+// Light with no surface of its own: lens glows, beams in the rain, the
+// helicopters and their searchlights.
 
 import * as THREE from 'three';
 import { U } from './shared.js';
-import { ST } from '../layout.js';
 
 /** A pool of camera-facing glows, refilled every frame. */
 export function createGlows(max = 900) {

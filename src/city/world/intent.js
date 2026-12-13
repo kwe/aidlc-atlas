@@ -1,6 +1,6 @@
 // The Intent: a road map on a board in an empty lot. The destination is marked
-// and no route is drawn. The crew parks in front of it, the routes go on in
-// marker pen, and the Units drive out underneath it.
+// and no route is drawn. The crew parks in a horseshoe round it, the routes go
+// on in marker pen, and the middle three Units drive out underneath it.
 import * as THREE from 'three';
 import { ST, GRID_X, GRID_Z } from '../layout.js';
 import { U, SHARED, f } from './shared.js';
@@ -12,11 +12,11 @@ const H = 4.5;
 const CLEAR = 2.7;
 const POST_X = 5.4;
 const LAMPS = 5;
-const LAMP_Y = CLEAR + H + 0.34;
+const LAMP_Y = CLEAR + H + 0.14; // the arms bolt to the top of the frame
 const LAMP_OUT = 0.85;
 
 // The stretch of city on the map. Along the route the scale is true; across
-// it the map is stretched about five times, or the five streets would touch.
+// it the map is stretched about twice, or the five streets would touch.
 const Z0 = ST.lot - 150;
 const Z1 = ST.spire + 130;
 const X_SPAN = 560;

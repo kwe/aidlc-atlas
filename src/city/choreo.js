@@ -333,7 +333,7 @@ const SHOTS = [
     cam: (t, u) => ({ p: orbit(lerp(166, 196, ease(u)), lerp(29, 23, u), lerp(0.7, 1.15, u)), q: [0, lerp(3.2, 2.2, u), L], fov: 33 }),
   },
   {
-    // Round the far side of the board, the crew pulling in underneath it
+    // Round the far side of the board, the crew parked beyond it
     to: 24.6,
     cam: (t, u) => ({ p: orbit(lerp(200, 236, ease(u)), lerp(25, 22, u), lerp(1.2, 1.6, u)), q: [lerp(0, 1.5, u), 3, L], fov: 44 }),
   },
@@ -474,7 +474,7 @@ export function camera(t) {
 // ---- Anchors for pinned labels ------------------------------------------------
 /** Points that labels and the minimap hang on. Moving ones are refreshed by `track`. */
 export const anchors = {
-  intent: { x: 0, y: 8.4, z: L },
+  intent: { x: 0, y: 6.8, z: L },
   ai: { x: 0, y: 0, z: 0 },
   units: [0, 1, 2, 3, 4].map(() => ({ x: 0, y: 0, z: 0 })),
   gate1: { x: 0, y: 8.4, z: ST.gate1 },
