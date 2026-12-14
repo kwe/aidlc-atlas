@@ -19,7 +19,8 @@ import { createCars } from './world/cars.js';
 import { createEnvironment } from './world/env.js';
 import { createProps, createArms } from './world/props.js';
 import { createSigns, SIGN } from './world/signs.js';
-import { createGlows, createBeam, createHelis } from './world/fx.js';
+import { createGlows, createHelis } from './world/fx.js';
+import { createIntent } from './world/intent.js';
 import { createTraffic } from './world/traffic.js';
 import { ST, lampPosts, sstep, clamp } from './layout.js';
 import { DURATION, CARS, CUTS, T, camera as cameraAt, carPose, world, heliPose, anchors, track, districtAt, orbitalPoint } from './choreo.js';
@@ -79,7 +80,8 @@ async function boot() {
   scene.add(cars.group);
   const glows = createGlows();
   scene.add(glows.mesh);
-  scene.add(createBeam());
+  const intent = createIntent();
+  scene.add(intent.group);
   const helis = createHelis();
   scene.add(helis.group);
   const traffic = createTraffic();
@@ -87,11 +89,11 @@ async function boot() {
   // A handful of real lights for the paintwork: sky, the Intent, the crew's pooled
   // headlights, and whichever four street lamps are nearest the action.
   scene.add(new THREE.HemisphereLight(0x8fa0d8, 0x1c1c24, 0.55));
-  const beamLight = new THREE.PointLight(0x38c8ff, 0, 90, 1.6);
-  beamLight.position.set(0, 3, ST.lot);
+  const boardLight = new THREE.PointLight(0xffdcae, 0, 90, 1.6);
+  boardLight.position.set(0, intent.top + 0.6, ST.lot);
   const meetLight = new THREE.PointLight(0xfff0dc, 0, 40, 1.4);
   meetLight.position.set(0, 0.9, ST.lot);
-  scene.add(beamLight, meetLight);
+  scene.add(boardLight, meetLight);
   const posts = lampPosts();
   const rig = [0, 1, 2, 3].map(() => {
     const l = new THREE.PointLight(0xffffff, 0, 46, 1.7);
@@ -356,7 +358,8 @@ async function boot() {
     U.uGlow.value.setRGB(...a.glow);
     U.uTime.value = wall;
     U.uT.value = t;
-    U.uBeam.value = w.beam;
+    U.uIntent.value = w.intent;
+    U.uInk.value = w.ink;
     U.uProposal.value = w.proposal;
     U.uPrune.value = w.prune;
     U.uRouteHead.value = w.routeHead;
@@ -392,13 +395,14 @@ async function boot() {
       const p = orbitalPoint(w.pulse);
       glows.add(p[0], p[1] + 1.2, p[2], 0.4, 1.9, 1.35, 10, 3.2, 1);
     }
+    intent.update(w.intent, glows);
     // From across the city the Intent is a single point of light
-    const far = w.beam * sstep(120, 420, Math.hypot(camera.position.x, camera.position.z - ST.lot));
-    glows.add(0, 4, ST.lot, 0.3 * far, 1.3 * far, 1.9 * far, 7, 3.5, 0.6);
+    const far = w.intent * sstep(120, 420, Math.hypot(camera.position.x, camera.position.z - ST.lot));
+    glows.add(0, 5, ST.lot, 1.9 * far, 1.5 * far, 0.95 * far, 7, 3.5, 0.6);
     glows.end();
 
     // Real lights
-    beamLight.intensity = 70 * w.beam;
+    boardLight.intensity = 80 * Math.min(w.intent, 1.5);
     meetLight.intensity = 10 * pooled;
     const fx = lead ? lead.x : 0;
     const fz = lead ? lead.z : ST.lot;

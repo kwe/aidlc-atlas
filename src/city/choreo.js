@@ -255,7 +255,8 @@ export function world(t) {
   }
   const pulse = clamp((t - T.pulse[0]) / (T.pulse[1] - T.pulse[0]), 0, 1);
   return {
-    beam: 1 - 0.72 * sstep(30, 33.5, t) + 0.72 * sstep(T.relight - 0.2, T.relight + 0.4, t) + 1.8 * (t > T.relight ? Math.exp(-(t - T.relight) * 0.9) : 0),
+    intent: 1 - 0.72 * sstep(30, 33.5, t) + 0.72 * sstep(T.relight - 0.2, T.relight + 0.4, t) + 1.8 * (t > T.relight ? Math.exp(-(t - T.relight) * 0.9) : 0),
+    ink: 1 - sstep(T.relight - 0.3, T.relight + 0.5, t),
     proposal: sstep(T.proposals[0], T.proposals[1], t) * (1 - sstep(31, 34, t)),
     prune: clamp((t - T.prune[0]) / (T.prune[1] - T.prune[0]), 0, 1.2),
     routeHead: head,
@@ -317,7 +318,7 @@ const OPENING = { p: [-150, 230, L - 500], q: [0, 30, L + 260], fov: 46 };
 
 const SHOTS = [
   {
-    // Down out of the rain towards one light
+    // Down out of the rain towards one lit sign
     to: 10.4,
     cam: (t, u) => {
       const e = ease(u);
@@ -332,9 +333,9 @@ const SHOTS = [
     cam: (t, u) => ({ p: orbit(lerp(166, 196, ease(u)), lerp(29, 23, u), lerp(0.7, 1.15, u)), q: [0, lerp(3.2, 2.2, u), L], fov: 33 }),
   },
   {
-    // Round the back of the crew, the AI across the circle
+    // Round the far side of the board, the crew parked beyond it
     to: 24.6,
-    cam: (t, u) => ({ p: orbit(lerp(206, 282, ease(u)), lerp(21, 18.5, u), lerp(1.2, 1.5, u)), q: [lerp(1, 3, u), 1.1, L], fov: 40 }),
+    cam: (t, u) => ({ p: orbit(lerp(200, 236, ease(u)), lerp(25, 22, u), lerp(1.2, 1.6, u)), q: [lerp(0, 1.5, u), 3, L], fov: 44 }),
   },
   {
     // Up over the lot: proposals out, proposals cut, five routes left
@@ -473,7 +474,7 @@ export function camera(t) {
 // ---- Anchors for pinned labels ------------------------------------------------
 /** Points that labels and the minimap hang on. Moving ones are refreshed by `track`. */
 export const anchors = {
-  intent: { x: 0, y: 5.5, z: L },
+  intent: { x: 0, y: 6.8, z: L },
   ai: { x: 0, y: 0, z: 0 },
   units: [0, 1, 2, 3, 4].map(() => ({ x: 0, y: 0, z: 0 })),
   gate1: { x: 0, y: 8.4, z: ST.gate1 },

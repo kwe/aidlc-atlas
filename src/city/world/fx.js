@@ -1,9 +1,8 @@
-// Light with no surface of its own: lens glows, beams in the rain, the Intent
-// marker, the helicopters and their searchlights.
+// Light with no surface of its own: lens glows, beams in the rain, the
+// helicopters and their searchlights.
 
 import * as THREE from 'three';
 import { U } from './shared.js';
-import { ST } from '../layout.js';
 
 /** A pool of camera-facing glows, refilled every frame. */
 export function createGlows(max = 900) {
@@ -128,50 +127,6 @@ export function coneMaterial(strength = 0.06) {
 
 /** A unit cone along +Z: narrow end at the origin, length 1, far radius 1. */
 export const coneGeometry = () => new THREE.CylinderGeometry(0.04, 1, 1, 20, 6, true).rotateX(-Math.PI / 2).translate(0, 0, 0.5);
-
-/** The Intent: a column of light in an empty lot. */
-export function createBeam() {
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { ...U },
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */ `
-      varying vec3 vWorld;
-      varying vec3 vN;
-      varying float vY;
-      void main() {
-        vY = position.y;
-        vec4 wp = modelMatrix * vec4(position, 1.0);
-        vWorld = wp.xyz;
-        vN = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * viewMatrix * wp;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uTime;
-      uniform float uBeam;
-      varying vec3 vWorld;
-      varying vec3 vN;
-      varying float vY;
-      void main() {
-        vec3 V = normalize(cameraPosition - vWorld);
-        float facing = pow(abs(dot(normalize(vN), V)), 2.2);
-        float rise = exp(-vY * 0.022) * 0.85 + 0.15;
-        float rings = 0.82 + 0.18 * sin(vY * 1.6 - uTime * 3.2);
-        float base = 1.0 + 1.2 * exp(-vY * 0.6);
-        gl_FragColor = vec4(vec3(0.16, 0.74, 1.0) * facing * rise * rings * base * uBeam * 0.5, 1.0);
-      }
-    `,
-  });
-  const g = new THREE.Group();
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 180, 40, 1, true).translate(0, 90, 0), mat);
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 180, 16, 1, true).translate(0, 90, 0), mat);
-  g.add(shaft, core);
-  g.position.set(0, 0, ST.lot);
-  return g;
-}
 
 /** Two helicopters: dark shapes, running lights, and a searchlight each. */
 export function createHelis() {
